@@ -1,0 +1,64 @@
+{% extends "portal/../partials/login/login_base.html" %}
+{% load static %}
+{% load portal_tags %}
+
+
+{% block main %}
+    <section class="hero-section" aria-labelledby="loginTitle">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="container page-container position-relative">
+            <div class="row align-items-center min-vh-hero">
+                <div class="col-12 col-sm-12 col-lg-5 col-xl-5">
+                    <div class="login-card">
+                        <div class="section-kicker"></div>
+                        <div class="eyebrow" data-i18n="securePortal">ESPACE SÉCURISÉ</div>
+                        <h1 id="loginTitle" data-i18n="loginTitle">Login</h1>
+                        <p class="login-intro" data-i18n="loginIntro">Bienvenue sur le Portail.</p>
+
+                        <div class="alert alert-danger form-alert d-none" id="formAlert" role="alert" aria-live="polite"></div>
+                        <form id="loginForm" method="post" action="{% url 'index' %}">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label" data-i18n="emailLabel">Adresse e-mail professionnelle ou autres</label>
+                                <div class="input-group input-group-lg field-group">
+                                    <span class="input-group-text"><i class="bi bi-person" aria-hidden="true"></i></span>
+                                    <input id="email" name="email" type="email" autocomplete="username"
+                                           class="form-control form-control-lg"
+                                           autocapitalize="off" spellcheck="false"
+                                           placeholder="votre.email@entreprise.com"
+                                           data-i18n-ph="emailPh"
+                                           required aria-describedby="err-email"
+                                           aria-required="true"
+                                           value="{{ email }}"{% if err %} aria-invalid="true"{% endif %}>
+                                </div>
+                                <p class="err" role="alert">{% if err %}{% t err %}{% endif %}</p>
+
+                                <div class="invalid-feedback" data-i18n="emailError">Saisissez une adresse e-mail valide.</div>
+                            </div>
+
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    {% if rc_key %}<div class="g-recaptcha" data-sitekey="{{ rc_key }}"></div>
+                                        <script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
+                                </div>
+                            </div>
+                            <button class="btn btn-ads btn-lg w-100" type="submit" >
+                                <span data-i18n="signIn">Se connecter</span><i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                            </button>
+                            <div class="security-note mt-3">
+                                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                                <span data-i18n="securityNote">Votre accès est protégé par les règles de sécurité de l’organisation.</span>
+                            </div>
+                        </form>
+
+                        <div class="login-divider"><span data-i18n=""></span></div>
+                    </div>
+                    <p class="hero-caption"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i><span data-i18n="caption">Un accès unique à vos projets.</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,27 @@
+:root{--fond:#0a1030;--panneau:#111a45;--teal:#0e8fa8;--vif:#12d6c8;--texte:#eef1fb;--doux:#aab3d6;--err:#ff6b81}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--fond);color:var(--texte);font:16px/1.55 "Segoe UI",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:min(1100px,92%);margin:0 auto}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--vif);outline-offset:3px}
+.top{background:var(--fond)}.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-size:1.7rem;font-weight:800;letter-spacing:.06em;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}nav a,nav button{background:none;border:0;color:var(--texte);font:inherit;cursor:pointer;text-decoration:none}
+nav a:hover,nav button:hover{color:var(--vif)}
+.hero{min-height:320px;display:flex;align-items:flex-start;background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.05) 79px 80px),linear-gradient(135deg,#16235c,#0a1030 70%)}
+.titlebox{background:var(--teal);padding:34px 36px;max-width:460px}
+.titlebox h1{margin:0 0 10px;font-size:2.4rem;line-height:1.1}.titlebox p{margin:0;font-size:1.1rem}
+main{flex:1;padding:36px 0 48px}
+form{max-width:700px}label{display:block;color:var(--doux);margin-bottom:8px}
+input[type=email]{width:100%;padding:16px 18px;font:inherit;color:var(--texte);background:var(--panneau);border:1px solid #3a4780}
+input[aria-invalid=true]{border-color:var(--err);background:#3a1030}
+.err{min-height:1.4em;margin:8px 0 18px;color:var(--err);font-size:.9rem}
+.btn{background:var(--vif);color:#04122a;border:0;padding:15px 30px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#6af0e6}.btn.sec{background:none;color:var(--texte);border:1px solid #3a4780}
+#rc{margin-bottom:18px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin:26px 0}
+.carte{background:var(--panneau);border-left:5px solid var(--vif);padding:22px;text-decoration:none;display:block}
+.carte:hover{background:#18246a}.carte h2{margin:0 0 6px;font-size:1.2rem}.carte p{margin:0;color:var(--doux)}
+.aide{max-width:760px}details{border-bottom:1px solid #2a3570;padding:14px 0}summary{cursor:pointer;font-weight:600}
+details p{color:var(--doux);margin:10px 0 0}
+footer{padding:26px 0;color:var(--doux);font-size:.9rem}footer .wrap{display:flex;gap:26px;flex-wrap:wrap}
+@media(max-width:600px){.titlebox h1{font-size:1.8rem}.bar{flex-direction:column;gap:12px}}

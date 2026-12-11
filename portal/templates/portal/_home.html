@@ -1,0 +1,97 @@
+{% extends "portal/../partials/dashboard/base.html" %}
+{% load static %}
+{% load portal_tags %}
+
+
+{% block content %}
+
+
+    <div class="body d-flex py-lg-3 py-md-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="border-0 mb-4">
+                </div>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-12 col-md-12 flex-column">
+                    <div class="tab-content mt-4">
+                        <div class="tab-pane fade show active" id="All-list">
+                            <div class="row g-3 gy-5 py-3 row-deck">
+                                {% if not sites %}
+                                    <p>{% t 'none' %}</p>
+                                {% else %}
+                                    {% for site in sites %}
+                                        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <div class="d-flex align-items-center justify-content-between mt-5">
+                                                        <div class="lesson_name">
+                                                            <div class="project-block light-info-bg">
+                                                                <i class="icofont-tasks"></i>
+                                                            </div>
+                                                            <span class="small text-muted project_name fw-bold">
+                                                            <a href="{{ site.url }}" target="_blank">{{ site.nom }}</a>
+                                                            </span>
+                                                            <h6 class="mb-0 fw-bold  fs-6  mb-2"><a href="{{ site.url }}" target="_blank"></a>{{ site.description }}</h6>
+                                                        </div>
+                                                        <div class="btn-group" role="group" aria-label="Basic outlined example">
+                                                            <a href="{{ site.url }}" target="_blank" type="button" class="btn btn-outline-secondary"><i class="icofont-edit text-success"></i></a>
+                                                        </div>
+                                                    </div>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar-list avatar-list-stacked pt-2">
+                                                            <img class="avatar rounded-circle sm" src="assets/images/xs/avatar2.jpg" alt="">
+                                                            <img class="avatar rounded-circle sm" src="assets/images/xs/avatar1.jpg" alt="">
+                                                            <img class="avatar rounded-circle sm" src="assets/images/xs/avatar3.jpg" alt="">
+                                                            <img class="avatar rounded-circle sm" src="assets/images/xs/avatar4.jpg" alt="">
+                                                            <img class="avatar rounded-circle sm" src="assets/images/xs/avatar8.jpg" alt="">
+                                                            <span class="avatar rounded-circle text-center pointer sm" data-bs-toggle="modal" data-bs-target="#addUser"><i class="icofont-ui-add"></i></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row g-2 pt-4">
+                                                        <div class="col-6">
+                                                            <div class="d-flex align-items-center">
+                                                                <i class="icofont-paper-clip"></i>
+                                                                <span class="ms-2">5 Attach</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <div class="d-flex align-items-center">
+                                                                <i class="icofont-sand-clock"></i>
+                                                                <span class="ms-2">4 Month</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <div class="d-flex align-items-center">
+                                                                <i class="icofont-group-students "></i>
+                                                                <span class="ms-2">5 Members</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <div class="d-flex align-items-center">
+                                                                <i class="icofont-ui-text-chat"></i>
+                                                                <span class="ms-2">10</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="dividers-block"></div>
+                                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                                        <h4 class="small fw-bold mb-0"></h4>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}

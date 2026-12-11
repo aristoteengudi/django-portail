@@ -1,0 +1,92 @@
+{% extends "portal/../partials/login/login_base.html" %}
+{% load static %}
+{% load portal_tags %}
+
+
+{% block main %}
+    <div class="main p-2 py-3 p-xl-5 ">
+
+        <!-- Body: Body -->
+        <div class="body d-flex p-0 p-xl-5">
+            <div class="container-xxl">
+
+                <div class="row g-0">
+                    <div class="col-lg-6 d-none d-lg-flex justify-content-center align-items-center rounded-lg auth-h100">
+                        <div style="max-width: 25rem;">
+                            <div class="text-center mb-5">
+
+                            </div>
+                            <div class="mb-5 text-center">
+                                <h1 class="color-900 text-center fw-bold"></h1>
+                            </div>
+                            <!-- Image block -->
+                            <div class="text-center">
+                                <img src="{% static 'images/logo.png' %}" alt="login-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 d-flex justify-content-center align-items-center border-0 rounded-lg$ auth-h100">
+                        <div class="w-100 p-3 p-md-5 card border-0 bg-blue-custom text-light" style="max-width: 400px;">
+                            <!-- Form -->
+                            <form class="row min-vh-100 g-1 p-3 p-md-4" method="post" action="{% url 'index' %}">
+                                {% csrf_token %}
+
+                                <div class="col-12">
+                                    <div class="col-12 text-center mb-1 mb-lg-5">
+                                        <h2>AFRIKA DEVELOPMENT SYSTEMS</h2>
+                                        <div class="mt-5">
+                                            <h4><span>Bienvenue sur notre portail</span></h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="form-label">Email address</label>
+                                        <input id="email" name="email" type="email" autocomplete="username"
+                                               class="form-control form-control-lg"
+                                               autocapitalize="off" spellcheck="false"
+                                               placeholder="votre.email@entreprise.com"
+                                               data-i18n-ph="emailPh"
+                                               required aria-describedby="err-email"
+                                               aria-required="true"
+                                               value="{{ email }}"{% if err %} aria-invalid="true"{% endif %}>
+                                    <p class="err" role="alert">{% if err %}{% t err %}{% endif %}</p>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            Se souvenir de moi
+                                        </label>
+                                        {% if rc_key %}<div class="g-recaptcha" data-sitekey="{{ rc_key }}"></div><script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-center mt-0">
+                                    <button class="btn btn-lg btn-block lift text-uppercase btn-custom-dark" id="submit" type="submit">{% t 'go' %}</button>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+
+                                    <ul class="list-inline mb-0">
+                                        <li class="list-inline-item"><a href="">Faq</a></li>
+                                        <li class="list-inline-item"><a href="">Contact</a></li>
+                                        <li class="list-inline-item"><a href="">Privacy Notice</a></li>
+                                        <li class="list-inline-item"><a href="">Cookie Notice</a></li>
+                                        <li class="list-inline-item"><a href="">Terms of use</a></li>
+                                        <li class="list-inline-item"><a href="?lang={{ other }}">{% if other == 'en' %}English{% else %}Français{% endif %}</a></li>
+                                    </ul>
+
+                                </div>
+                            </form>
+                            <!-- End Form -->
+                        </div>
+                    </div>
+                </div> <!-- End Row -->
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

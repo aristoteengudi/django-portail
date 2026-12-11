@@ -1,0 +1,54 @@
+{% extends "portal_/base.html" %}
+{% load portal_tags %}
+{% block hero %}
+    <section class="hero">
+        <div class="wrap">
+            <div class="titlebox">
+                <h1>{{ nom }}</h1>
+                <p>{% t 'sub' %}</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block main %}
+    <main id="main" class="wrap">
+        <section class="card" aria-labelledby="portal-title">
+      <div class="intro">
+        <h1 id="portal-title">Afrika Development Systems SARL</h1>
+
+          <br>
+        <h3 >Bienvenue sur le Portail.</h3>
+        <p class="lead" >Personnel ADS SARL et Partenaires.</p>
+
+      </div>
+
+      <div class="signin">
+        <h2 data-i18n="signinTitle">Connexion</h2>
+        <!-- Réglez action et method vers votre serveur, puis retirez data-demo (voir README.md). -->
+        <form id="login" method="post" action="{% url 'index' %}" novalidate>
+            {% csrf_token %}
+          <input type="hidden" name="csrf_token" value="">
+          <div class="alert" id="alert" role="alert" hidden></div>
+          <label for="email"><span data-i18n="email">E-mail</span><span aria-hidden="true">*</span></label>
+
+          <input id="email" name="email" type="email" autocomplete="username"
+                 autocapitalize="off" spellcheck="false"
+                 placeholder="votre.email@entreprise.com" data-i18n-ph="emailPh"
+                 required aria-describedby="err-email"
+                 aria-required="true"
+                 value="{{ email }}"{% if err %} aria-invalid="true"{% endif %}>
+
+        <p class="err" role="alert" id="err-email">{% if err %}{% t err %}{% endif %}</p>
+
+          <label class="remember"><input type="checkbox" name="remember" id="remember"><span data-i18n="remember">Se souvenir de moi</span></label>
+        {% if rc_key %}<div class="g-recaptcha" data-sitekey="{{ rc_key }}"></div><script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
+
+          <button class="btn dark" type="submit" id="submit" data-i18n="signin">Se connecter</button>
+
+        </form>
+
+      </div>
+    </section>
+    </main>
+{% endblock %}

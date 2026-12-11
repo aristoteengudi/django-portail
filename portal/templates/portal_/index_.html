@@ -1,0 +1,22 @@
+{% extends "portal_/base.html" %}
+{% load portal_tags %}
+{% block hero %}
+    <section class="hero">
+        <div class="wrap">
+            <div class="titlebox">
+                <h1>{{ nom }}</h1>
+                <p>{% t 'sub' %}</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block main %}
+    <main class="wrap">
+        <form method="post" action="{% url 'index' %}" novalidate>
+            {% csrf_token %}
+<label for="email">{% t 'id' %}</label>
+<input id="email" name="email" type="email" autocomplete="username" required value="{{ email }}"{% if err %} aria-invalid="true"{% endif %}>
+<p class="err" role="alert">{% if err %}{% t err %}{% endif %}</p>
+{% if rc_key %}<div class="g-recaptcha" data-sitekey="{{ rc_key }}"></div><script src="https://www.google.com/recaptcha/api.js" async defer></script>{% endif %}
+<button class="btn" type="submit">{% t 'go' %}</button></form></main>{% endblock %}

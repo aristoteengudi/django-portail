@@ -1,0 +1,6 @@
+{% extends "portal_/base.html" %}{% load portal_tags %}
+{% block main %}<main class="wrap"><h1>{% t 'hello' %}{% if prenom %} {{ prenom }}{% endif %},</h1><h2>{% t 'mine' %}</h2>
+{% if not sites %}<p>{% t 'none' %}</p>{% else %}<div class="cartes">
+{% for s in sites %}<a class="carte" href="{{ s.url }}"><h2>{{ s.nom }}</h2><p>{{ s.description }}</p></a>
+{% endfor %}</div>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn sec" type="submit">{% t 'out' %}</button></form></main>{% endblock %}

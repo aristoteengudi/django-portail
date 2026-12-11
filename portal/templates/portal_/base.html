@@ -1,0 +1,72 @@
+{% load static portal_tags %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Connexion | Afrika Development Systems SARL</title>
+    <link rel="icon" href="{% static 'images/ads_icon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+<div class="stage">
+    <div class="deco" aria-hidden="true"></div>
+
+    <!-- Barre du haut : aide et langue -->
+    <div class="top"><div class="wrap">
+        <button class="toplink" type="button" id="open-support" data-i18n="getSupport">Obtenir de l'aide</button>
+        <button class="toplink" type="button" id="lang-toggle">English</button>
+    </div></div>
+
+    {% block main %}
+    {% endblock %}
+</div>
+
+<footer class="foot">
+    <div class="wrap cols">
+        <div class="fbrand"><img src="{% static 'images/logo.png' %}" width="100" alt=""><p>AFRIKA DEVELOPMENT SYSTEMS SARL</p></div>
+        <nav aria-labelledby="f1">
+            <h3 id="f1" data-i18n="fCompany">Entreprise</h3>
+            <ul>
+                <li><a href="/about" data-i18n="about">À propos</a></li>
+                <li><a href="/careers" data-i18n="careers">Carrières</a></li>
+                <li><a href="/news" data-i18n="news">Actualités</a></li>
+            </ul>
+        </nav>
+        <nav aria-labelledby="f2">
+            <h3 id="f2" data-i18n="fSupport">Support</h3>
+            <ul>
+                <li><a href="/help" data-i18n="helpCenter">Centre d'aide</a></li>
+                <li><a href="/contact" data-i18n="contact">Contact</a></li>
+                <li><a href="/status" data-i18n="status">État des services</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="f3"><h3 id="f3" data-i18n="fResources">Ressources clients</h3><ul><li><a href="/docs" data-i18n="docs">Documentation</a></li><li><a href="/training" data-i18n="training">Formation</a></li><li><a href="/community" data-i18n="community">Communauté</a></li></ul></nav>
+    </div>
+    <div class="wrap legal">
+        <span>© 2026. <span data-i18n="rights">Tous droits réservés.</span></span>
+        <a href="https://adsenergie.com/" data-i18n="privacy">Confidentialité</a><a href="/terms" data-i18n="terms">Conditions d'utilisation</a>
+        <a href="https://adsenergie.com/" data-i18n="cookies">Cookies</a><a href="/accessibility" data-i18n="accessibility">Accessibilité</a>
+    </div>
+</footer>
+
+<!-- Fenêtre « Obtenir de l'aide » -->
+<dialog id="support" aria-labelledby="support-title">
+    <form id="support-form" method="dialog" novalidate data-demo data-target="/support">
+        <h2 id="support-title" data-i18n="getSupport">Obtenir de l'aide</h2>
+        <p data-i18n="supportText">Sélectionnez votre pays pour voir les ressources locales et les options de support.</p>
+        <label for="region"><span data-i18n="region">Région</span><span aria-hidden="true">*</span></label>
+        <select id="region" required><option value="" data-i18n="select">Sélectionner</option></select>
+        <label for="country"><span data-i18n="country">Pays</span><span aria-hidden="true">*</span></label>
+        <select id="country" required disabled><option value="" data-i18n="select">Sélectionner</option></select>
+        <p class="err" id="err-support" role="alert"></p>
+        <div class="actions"><button class="btn light" type="button" id="support-cancel" data-i18n="cancel">Annuler</button><button class="btn dark" type="submit" data-i18n="getSupport">Obtenir de l'aide</button></div>
+    </form>
+</dialog>
+<script src="{% static 'js/login.js' %}" defer></script>
+</body>
+</html>

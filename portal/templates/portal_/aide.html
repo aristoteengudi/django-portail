@@ -1,0 +1,7 @@
+{% extends "portal_/base.html" %}{% load portal_tags %}
+{% block main %}<main class="wrap aide"><section id="faq"><h1>{% t 'faq' %}</h1>
+<details><summary>{% t 'q1' %}</summary><p>{% t 'a1' %}</p></details>
+<details><summary>{% t 'q2' %}</summary><p>{% t 'a2' %}</p></details>
+<details><summary>{% t 'q3' %}</summary><p>{% t 'a3' %}</p></details></section>
+<section id="contact"><h1>{% t 'cTitle' %}</h1><p>{% t 'cText' %} <a href="mailto:{{ contact }}">{{ contact }}</a></p>
+<p><a class="btn" href="{% url 'index' %}">{% t 'back' %}</a></p></section></main>{% endblock %}

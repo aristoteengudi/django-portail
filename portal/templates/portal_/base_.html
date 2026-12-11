@@ -1,0 +1,9 @@
+{% load static portal_tags %}<!doctype html><html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ nom }}</title><link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+<header class="top"><div class="wrap bar"><a class="logo" href="{% url 'index' %}">{{ org|upper }}</a>
+<nav><a href="{% url 'aide' %}#faq">{% t 'faq' %}</a><a href="{% url 'aide' %}#contact">{% t 'contact' %}</a>
+<a href="?lang={{ other }}">{% if other == 'en' %}English{% else %}Français{% endif %}</a></nav></div></header>
+{% block hero %}{% endblock %}{% block main %}{% endblock %}
+<footer><div class="wrap"><span>Portail v1.0 (Django)</span><span>© {{ org }}</span>
+<a href="{% url 'aide' %}#contact">{% t 'priv' %}</a><a href="{% url 'aide' %}#contact">{% t 'mentions' %}</a></div></footer></body></html>
